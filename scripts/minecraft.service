@@ -1,0 +1,21 @@
+[Unit]
+Description=Minecraft Server Forge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+User=ec2-user
+WorkingDirectory=/minecraft
+RemainAfterExit=yes
+ExecStart=/usr/bin/screen -dmS mcsrv /minecraft/start.sh
+ExecStop=/usr/bin/screen -S mcsrv -X quit
+Restart=on-failure
+RestartSec=10
+
+# Permisos
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

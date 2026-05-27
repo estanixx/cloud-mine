@@ -1,0 +1,6 @@
+bucket         = "cawsmel-tfstate-286664221013"
+key            = "minecraft-infra/terraform.state"
+profile = "cawsmel"
+region         = "us-east-1"
+encrypt        = true
+use_lockfile   = true
